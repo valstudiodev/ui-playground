@@ -1,0 +1,64 @@
+@use '../settings/settings' as *;
+@use '../settings/mixins' as *;
+
+
+// ===========================================================================================
+// -----------------------------
+// page
+// -----------------------------
+.page {
+  padding: toRem(200);
+		// .page__container
+		&__container {
+		}
+
+		// .page__items
+		&__items {
+		}
+}
+.list {
+    @include flex-center-vertical($align-items: center);
+		// .list__item
+		&__item {
+		}
+}
+
+.switch-container {
+  display: inline-flex;
+  position: relative;
+  width: toRem(300); 
+  height: toRem(50);
+  border: toRem(1) solid #ff6b00; 
+  border-radius: toRem(25);
+  overflow: hidden;
+  background-color: transparent;
+  border-radius: toRem(25);
+}
+.switch-selection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff8a00, #ff5e00);
+  border-radius: toRem(25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+.switch-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  z-index: 2;
+  transition: color 0.3s;
+}
+.switch-btn.active {
+  color: #fff;
+}
+.switch-container.second-active .switch-selection {
+  transform: translateX(100%);
+}
